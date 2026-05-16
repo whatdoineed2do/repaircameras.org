@@ -9,6 +9,8 @@ import TutorialList from "./pages/TutorialList";
 import TutorialEditor from "./pages/TutorialEditor";
 import CameraList from "./pages/CameraList";
 import CameraEditor from "./pages/CameraEditor";
+import LensList from "./pages/LensList";
+import LensEditor from "./pages/LensEditor";
 import "./App.css";
 
 function Home() {
@@ -20,6 +22,9 @@ function Home() {
       </p>
       <p>
         <Link to="/cameras">View camera pages</Link>
+      </p>
+      <p>
+        <Link to="/lenses">View lens pages</Link>
       </p>
     </div>
   );
@@ -118,15 +123,27 @@ function TutorialEditorPage() {
 }
 
 function CameraListPage() {
-  const { state } = useAuth();
-  if (state.status !== "authenticated") return null;
-  return <CameraList token={state.token} username={state.user.login} />;
+    const { state } = useAuth();
+    if (state.status !== "authenticated") return null;
+    return <CameraList token={state.token} username={state.user.login} />;
 }
 
 function CameraEditorPage() {
+    const { state } = useAuth();
+    if (state.status !== "authenticated") return null;
+    return <CameraEditor token={state.token} username={state.user.login} />;
+}
+
+function LensListPage() {
   const { state } = useAuth();
   if (state.status !== "authenticated") return null;
-  return <CameraEditor token={state.token} username={state.user.login} />;
+  return <LensList token={state.token} username={state.user.login} />;
+}
+
+function LensEditorPage() {
+  const { state } = useAuth();
+  if (state.status !== "authenticated") return null;
+  return <LensEditor token={state.token} username={state.user.login} />;
 }
 
 const router = createBrowserRouter(
@@ -141,6 +158,9 @@ const router = createBrowserRouter(
         { path: "cameras", element: <CameraListPage /> },
         { path: "cameras/new", element: <CameraEditorPage /> },
         { path: "cameras/:manufacturer/:model", element: <CameraEditorPage /> },
+        { path: "lenses", element: <LensListPage /> },
+        { path: "lenses/new", element: <LensEditorPage /> },
+        { path: "lenses/:manufacturer/:model", element: <LensEditorPage /> },
       ],
     },
   ],
